@@ -3,7 +3,7 @@ export const SHOP_CONFIG = {
   name: 'Anish Mobile Planet',
   address: '123, Gandhi Street, T. Nagar, Chennai - 600 017',
   phone: '+91 98765 43210',
-  email: 'info@anishmobileplanet.com',
+  email: 'info@anishmobileplanet.com · Enquiry: cnanish2006@gmail.com',
   gstin: '33AABCU9603R1ZX',
   state: 'Tamil Nadu',
   stateCode: '33',
