@@ -74,7 +74,7 @@ const Inventory: React.FC = () => {
   const displayProducts = tab === 'low' ? lowStock : products;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 min-h-full bg-white dark:bg-slate-900 -m-3 sm:-m-4 lg:-m-6 p-3 sm:p-4 lg:p-6">
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-700">

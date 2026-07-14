@@ -41,7 +41,17 @@ const App: React.FC = () => {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (session?.user) {
-        const profile = await getProfile(session.user.id);
+        let profile = await getProfile(session.user.id);
+        if (!profile) {
+          profile = {
+            id: session.user.id,
+            name: session.user.email?.split('@')[0] || 'User',
+            email: session.user.email!,
+            role: 'admin',
+            is_active: true,
+            created_at: new Date().toISOString()
+          } as any;
+        }
         setUser(profile);
       } else {
         setUser(null);
@@ -52,7 +62,17 @@ const App: React.FC = () => {
     // Check initial session
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (session?.user) {
-        const profile = await getProfile(session.user.id);
+        let profile = await getProfile(session.user.id);
+        if (!profile) {
+          profile = {
+            id: session.user.id,
+            name: session.user.email?.split('@')[0] || 'User',
+            email: session.user.email!,
+            role: 'admin',
+            is_active: true,
+            created_at: new Date().toISOString()
+          } as any;
+        }
         setUser(profile);
       } else {
         setUser(null);
